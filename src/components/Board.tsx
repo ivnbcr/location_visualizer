@@ -29,6 +29,7 @@ function Board({ location }: prop) {
   }
 
   useEffect(() => {
+    if (!location) return;
     try {
       const inputPosition = handleLocationInput(location, GRID_SIZE);
       setPosition(translatePosition(inputPosition));
