@@ -2,7 +2,7 @@ import { Alert, Grid, Snackbar } from "@mui/material";
 import DirectionsRunIcon from "@mui/icons-material/DirectionsRun";
 import Tile from "./Tile";
 import { useEffect, useState } from "react";
-import { handleLocationInput } from "../utils/locationUtils";
+import { handleLocationInput, type Position } from "../utils/locationUtils";
 
 type prop = {
   location: string;
@@ -11,12 +11,27 @@ type prop = {
 function Board({ location }: prop) {
   const GRID_SIZE = 5; // 5x5 grid
 
+  const [position, setPosition] = useState<Position>({
+    x: 0,
+    y: 0,
+    direction: "NORTH",
+  });
+
   const [open, setOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
+  function translatePosition(position: Position): Position {
+    return {
+      x: GRID_SIZE - 1 - position.x,
+      y: position.y,
+      direction: position.direction,
+    };
+  }
+
   useEffect(() => {
     try {
-      handleLocationInput(location, GRID_SIZE);
+      const inputPosition = handleLocationInput(location, GRID_SIZE);
+      setPosition(translatePosition(inputPosition));
     } catch (error) {
       if (error instanceof Error) {
         setErrorMessage(error.message);
@@ -38,13 +53,17 @@ function Board({ location }: prop) {
           textAlign: "center",
         }}
       >
-        {Array.from({ length: GRID_SIZE }).map((_, i) => (
-          <Grid container key={i} direction="row" spacing={2}>
-            {Array.from({ length: GRID_SIZE }).map((_, j) => {
+        {Array.from({ length: GRID_SIZE }).map((_, x) => (
+          <Grid container key={x} direction="row" spacing={2}>
+            {Array.from({ length: GRID_SIZE }).map((_, y) => {
               return (
                 <Tile
-                  key={`${i}-${j}`}
-                  icon={i === 2 && j === 2 ? <DirectionsRunIcon /> : undefined}
+                  key={`${x}-${y}`}
+                  icon={
+                    x === position.x && y === position.y ? (
+                      <DirectionsRunIcon />
+                    ) : undefined
+                  }
                 />
               );
             })}
