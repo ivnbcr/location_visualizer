@@ -11,11 +11,9 @@ type prop = {
 function Board({ location }: prop) {
   const GRID_SIZE = 5; // 5x5 grid
 
-  const [position, setPosition] = useState<Position>({
-    x: 0,
-    y: 0,
-    direction: "NORTH",
-  });
+  const [position, setPosition] = useState<Position>(
+    translatePosition({ x: 0, y: 0, direction: "NORTH" })
+  );
 
   const [open, setOpen] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
