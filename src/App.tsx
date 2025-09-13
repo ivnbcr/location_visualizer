@@ -1,28 +1,21 @@
-import TextField from "@mui/material/TextField";
+import { DebounceInput } from "react-debounce-input";
 import "./App.css";
 import Board from "./components/Board";
 import { useState } from "react";
 
 function App() {
-  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>): void {
-    if (event.key === "Enter") {
-      console.log("Enter pressed:", locationInput);
-      setLocation(locationInput.trim());
-    }
-  }
-
-  const [locationInput, setLocationInput] = useState("");
   const [location, setLocation] = useState("");
 
   return (
     <>
-      <TextField
-        id="location"
-        label="input location"
-        variant="standard"
-        sx={{ mb: 3 }}
-        onKeyDown={onKeyDown}
-        onChange={(e) => setLocationInput(e.target.value)}
+      <DebounceInput
+        debounceTimeout={1000}
+        onChange={(e) => setLocation(e.target.value)}
+        placeholder="input location"
+        style={{
+          fontSize: "1.5rem",
+          padding: "0.5rem 1rem",
+        }}
       />
       <Board location={location} />
     </>
