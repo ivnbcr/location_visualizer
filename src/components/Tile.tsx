@@ -2,6 +2,7 @@ import { Box, Paper, styled } from "@mui/material";
 
 interface ItemProps {
   icon?: React.ReactElement;
+  direction?: "NORTH" | "SOUTH" | "EAST" | "WEST";
 }
 
 const Item = styled(Paper)(({ theme }) => ({
@@ -20,6 +21,35 @@ const Item = styled(Paper)(({ theme }) => ({
   alignItems: "center",
 }));
 
-export default function Tile({ icon }: ItemProps) {
-  return <Item>{icon ? <Box component="div">{icon}</Box> : null}</Item>;
+const getRotation = (direction?: ItemProps["direction"]) => {
+  switch (direction) {
+    case "NORTH":
+      return "rotate(0deg)";
+    case "EAST":
+      return "rotate(90deg)";
+    case "SOUTH":
+      return "rotate(180deg)";
+    case "WEST":
+      return "rotate(270deg)";
+    default:
+      return "rotate(0deg)";
+  }
+};
+
+export default function Tile({ icon, direction }: ItemProps) {
+  return (
+    <Item>
+      {icon ? (
+        <Box
+          component="div"
+          style={{
+            transform: getRotation(direction),
+            transition: "transform 0.2s",
+          }}
+        >
+          {icon}
+        </Box>
+      ) : null}
+    </Item>
+  );
 }

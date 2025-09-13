@@ -64,6 +64,7 @@ function Board({ location }: prop) {
                       <DirectionsRunIcon />
                     ) : undefined
                   }
+                  direction={position.direction}
                 />
               );
             })}
