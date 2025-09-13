@@ -3,9 +3,12 @@ import { Box, Paper, styled } from "@mui/material";
 interface ItemProps {
   icon?: React.ReactElement;
   direction?: "NORTH" | "SOUTH" | "EAST" | "WEST";
+  size?: number;
 }
 
-const Item = styled(Paper)(({ theme }) => ({
+const Item = styled(Paper, {
+  shouldForwardProp: (prop) => prop !== "size",
+})<ItemProps>(({ theme, size = 100 }) => ({
   backgroundColor: "#fff",
   ...theme.typography.body2,
   padding: theme.spacing(1),
@@ -14,8 +17,8 @@ const Item = styled(Paper)(({ theme }) => ({
   ...theme.applyStyles("dark", {
     backgroundColor: "#1A2027",
   }),
-  width: 100,
-  height: 100,
+  width: size,
+  height: size,
   justifyContent: "center",
   display: "flex",
   alignItems: "center",
@@ -36,9 +39,9 @@ const getRotation = (direction?: ItemProps["direction"]) => {
   }
 };
 
-export default function Tile({ icon, direction }: ItemProps) {
+export default function Tile({ icon, direction, size = 100 }: ItemProps) {
   return (
-    <Item>
+    <Item size={size}>
       {icon ? (
         <Box
           component="div"

@@ -6,6 +6,7 @@ export default {
   component: Board,
   argTypes: {
     location: { control: "text" },
+    gridSize: { control: { type: "number" } },
   },
 } as Meta<typeof Board>;
 

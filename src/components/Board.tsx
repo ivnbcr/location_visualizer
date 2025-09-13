@@ -5,12 +5,11 @@ import { useEffect, useState } from "react";
 import { handleLocationInput, type Position } from "../utils/locationUtils";
 
 type prop = {
+  gridSize?: number;
   location: string;
 };
 
-function Board({ location }: prop) {
-  const GRID_SIZE = 5; // 5x5 grid
-
+function Board({ location, gridSize = 5 }: prop) {
   const [position, setPosition] = useState<Position>(
     translatePosition({ x: 0, y: 0, direction: "NORTH" })
   );
@@ -20,16 +19,19 @@ function Board({ location }: prop) {
 
   function translatePosition(position: Position): Position {
     return {
-      x: GRID_SIZE - 1 - position.x,
+      x: gridSize - 1 - position.x,
       y: position.y,
       direction: position.direction,
     };
   }
 
+  const tileSize = 600 / gridSize;
+  console.log("TILE SIZE:", tileSize);
+
   useEffect(() => {
     if (!location) return;
     try {
-      const inputPosition = handleLocationInput(location, GRID_SIZE);
+      const inputPosition = handleLocationInput(location, gridSize);
       setPosition(translatePosition(inputPosition));
     } catch (error) {
       if (error instanceof Error) {
@@ -46,22 +48,23 @@ function Board({ location }: prop) {
         spacing={2}
         justifyContent="center"
         sx={{
-          maxWidth: 1280,
+          maxWidth: 1300,
           margin: "0 auto",
           padding: "2rem",
           textAlign: "center",
         }}
       >
-        {Array.from({ length: GRID_SIZE }).map((_, x) => (
+        {Array.from({ length: gridSize }).map((_, x) => (
           <Grid container key={x} direction="row" spacing={2}>
-            {Array.from({ length: GRID_SIZE }).map((_, y) => {
+            {Array.from({ length: gridSize }).map((_, y) => {
               const isHere = x === position.x && y === position.y;
               return (
                 <Tile
                   key={`${x}-${y}`}
+                  size={tileSize}
                   icon={
                     isHere ? (
-                      <DirectionsRunIcon sx={{ fontSize: 48 }} />
+                      <DirectionsRunIcon sx={{ fontSize: tileSize * 0.9 }} />
                     ) : undefined
                   }
                   direction={isHere ? position.direction : undefined}
