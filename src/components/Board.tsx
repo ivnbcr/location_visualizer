@@ -57,15 +57,16 @@ function Board({ location }: prop) {
         {Array.from({ length: GRID_SIZE }).map((_, x) => (
           <Grid container key={x} direction="row" spacing={2}>
             {Array.from({ length: GRID_SIZE }).map((_, y) => {
+              const isHere = x === position.x && y === position.y;
               return (
                 <Tile
                   key={`${x}-${y}`}
                   icon={
-                    x === position.x && y === position.y ? (
-                      <DirectionsRunIcon />
+                    isHere ? (
+                      <DirectionsRunIcon sx={{ fontSize: 48 }} />
                     ) : undefined
                   }
-                  direction={position.direction}
+                  direction={isHere ? position.direction : undefined}
                 />
               );
             })}
