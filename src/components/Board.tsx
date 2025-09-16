@@ -4,11 +4,11 @@ import Tile from "./Tile";
 import { useEffect, useState } from "react";
 import { handleLocationInput, type Position } from "../utils/locationUtils";
 
-type prop = {
+type Props = {
   location: string;
 };
 
-function Board({ location }: prop) {
+function Board({ location }: Props) {
   const GRID_SIZE = 5; // 5x5 grid
 
   const [position, setPosition] = useState<Position>(
@@ -19,6 +19,8 @@ function Board({ location }: prop) {
   const [errorMessage, setErrorMessage] = useState("");
 
   function translatePosition(position: Position): Position {
+    // since origin (0,0) is at bottom-left, we need to translate the y-coordinate
+    // to match the grid display where (0,0) is at top-left
     return {
       x: GRID_SIZE - 1 - position.x,
       y: position.y,
