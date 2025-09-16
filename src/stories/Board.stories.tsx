@@ -16,8 +16,8 @@ Default.args = {
   location: "2,2 NORTH",
 };
 
-export const AtInitialPostion = Template.bind({});
-AtInitialPostion.args = {
+export const AtInitialPosition = Template.bind({});
+AtInitialPosition.args = {
   location: "0,0 NORTH",
 };
 
